@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.stringduperfix.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "TripWireHookBlockMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

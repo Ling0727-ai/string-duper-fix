@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "string-duper-fix",
+  "version": "${version}",
+  "name": "String Duper Fix",
+  "description": "Restores the classic tripwire string duplication mechanic on Minecraft 26.1.2.",
+  "authors": [
+    "User"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "mixins": [
+    "string-duper-fix.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~26.1.2",
+    "java": ">=25"
+  }
+}
