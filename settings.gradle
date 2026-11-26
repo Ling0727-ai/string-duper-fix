@@ -10,3 +10,6 @@ pluginManagement {
 }
 
 rootProject.name = 'string-duper-fix'
+
+include 'mc1_21'
+include 'mc26'

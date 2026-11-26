@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "string-duper-fix",
+  "version": "${version}",
+  "name": "String Duper Fix",
+  "description": "Restores the classic tripwire string duplication mechanic on Minecraft 1.21.2 - 1.21.11.",
+  "authors": [
+    "Ling0727-ai"
+  ],
+  "contact": {
+    "sources": "https://github.com/Ling0727-ai/string-duper-fix"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "mixins": [
+    "string-duper-fix.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": ">=1.21.2 <=1.21.11",
+    "java": ">=21"
+  }
+}

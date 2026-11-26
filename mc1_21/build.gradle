@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+    id 'net.fabricmc.fabric-loom-remap'
+}
+
+version = "${project.mod_version}+mc1.21.2-1.21.11"
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.mc121_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.mc121_loader_version}"
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+}
+
+java {
+    withSourcesJar()
+}
+
+jar {
+    inputs.property "archivesName", project.base.archivesName
+    from("${rootDir}/LICENSE") {
+        rename { "${it}_${inputs.properties.archivesName}" }
+    }
+}

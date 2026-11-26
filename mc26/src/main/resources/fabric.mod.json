@@ -3,10 +3,13 @@
   "id": "string-duper-fix",
   "version": "${version}",
   "name": "String Duper Fix",
-  "description": "Restores the classic tripwire string duplication mechanic on Minecraft 26.1.2.",
+  "description": "Restores the classic tripwire string duplication mechanic on Minecraft 26.1 - 26.3.",
   "authors": [
-    "User"
+    "Ling0727-ai"
   ],
+  "contact": {
+    "sources": "https://github.com/Ling0727-ai/string-duper-fix"
+  },
   "license": "MIT",
   "environment": "*",
   "mixins": [
@@ -14,7 +17,7 @@
   ],
   "depends": {
     "fabricloader": ">=0.18.0",
-    "minecraft": "~26.1.2",
+    "minecraft": ">=26.1 <27.0",
     "java": ">=25"
   }
 }

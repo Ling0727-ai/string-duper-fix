@@ -1,45 +1,18 @@
 plugins {
-    id 'java'
-    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
 }
 
-version = project.mod_version
-group = project.maven_group
-
-base {
-    archivesName = project.archives_base_name
-}
-
-repositories {
-}
-
-dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-}
-
-processResources {
-    inputs.property "version", project.version
-
-    filesMatching("fabric.mod.json") {
-        expand "version": project.version
+tasks.register('collectJars', Copy) {
+    dependsOn(':mc26:jar', ':mc1_21:remapJar')
+    from(project(':mc26').layout.buildDirectory.dir('libs')) {
+        include '*.jar'
+        exclude '*-sources.jar'
     }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    it.options.release = 25
-}
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
+    from(project(':mc1_21').layout.buildDirectory.dir('libs')) {
+        include '*.jar'
+        exclude '*-sources.jar'
+        exclude '*-dev.jar'
     }
-    withSourcesJar()
-}
-
-jar {
-    inputs.property "archivesName", project.base.archivesName
-    from("LICENSE") {
-        rename { "${it}_${inputs.properties.archivesName}" }
-    }
+    into layout.buildDirectory.dir('libs')
 }
